@@ -1,6 +1,6 @@
 export type Criterion = { name: string; weight: number };
 export type DecisionOption = { name: string; cost: number; risk: 'Low' | 'Medium' | 'High'; pros: string; cons: string; scores: number[] };
-export type Decision = { problem: string; goal: string; budget: number; constraints: string; criteria: Criterion[]; options: DecisionOption[] };
+export type Decision = { problem: string; goal: string; budget: number; constraints: string; deadline?: string; criteria: Criterion[]; options: DecisionOption[] };
 export const REPORT_PRICE = 299;
 export const sampleDecision: Decision = {
   problem: 'What is the best way to grow my business?', goal: 'Increase revenue sustainably over the next 6 months', budget: 150000,
