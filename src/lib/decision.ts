@@ -29,7 +29,7 @@ export function analyzeDecision(d: Decision) {
   const errors = validateDecision(d);
   if (errors.length) throw new Error(errors.join(' '));
   const total = d.criteria.reduce((s, c) => s + c.weight, 0);
-  const ranked = d.options.map((option, index) => ({ ...option, index, score: Math.round(option.scores.reduce((s, rating, i) => s + rating * d.criteria[i].weight, 0) / total * 10), withinBudget: option.cost <= d.budget })).sort((a, b) => b.score - a.score || a.index - b.index);
+  const ranked = d.options.map((option, index) => ({ ...option, index, score: Math.round(option.scores.reduce((s, rating, i) => s + rating * (d.criteria[i]?.weight ?? 0), 0) / total * 10), withinBudget: option.cost <= d.budget })).sort((a, b) => b.score - a.score || a.index - b.index);
   const recommendation = ranked.find(o => o.withinBudget);
   return { ranked, recommendation, totalWeight: total, tied: recommendation ? ranked.filter(o => o.withinBudget && o.score === recommendation.score).length > 1 : false };
 }
