@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep decision calculations in a pure browser-safe module with rule tests; all recommendations must be traceable to user ratings.
+- Keep decision entries in a shared React context without persistence or external calls; refreshing must clear personal inputs.
+- Use lightweight CSS-only motion and semantic global styles; avoid adding motion dependencies.
+- Paid report checkout is an unconfigured integration point and must never grant access without verified payment.

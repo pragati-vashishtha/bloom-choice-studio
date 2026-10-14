@@ -1,0 +1,8 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ShieldCheck, ArrowLeft } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { PageIntro, pageHead } from '@/components/bloom/shared';
+import { REPORT_PRICE } from '@/lib/decision';
+import { availableCheckoutUrl } from '@/lib/payment-config';
+export const Route = createFileRoute('/checkout')({ head: () => pageHead('Full report checkout', 'Full-report payment is not yet available. Try the free preview while secure checkout is being configured.'), component: Checkout });
+function Checkout() { const url = availableCheckoutUrl(); return <main className="page-width content-page"><PageIntro eyebrow="FULL DECISION REPORT" title="A little more clarity, coming soon." description={`The proposed price is ₹${REPORT_PRICE} for a one-time full report. Secure checkout and paid fulfillment are not yet configured.`}/><div className="prose"><div className="report-notice"><ShieldCheck size={18}/><p>No payment is collected here. You will not receive a charge or paid access from this page.</p></div><h2>Before purchases open</h2><p>A payment provider, verified payment confirmation, final report inclusions, tax handling, refund conditions, and a real support address must be configured. The free preview is available now.</p></div><div className="form-actions">{url ? <Button asChild><a href={url} rel="noopener noreferrer">Continue to secure payment · ₹{REPORT_PRICE}</a></Button> : <Button disabled>Pay ₹{REPORT_PRICE} · unavailable</Button>}<Button asChild variant="outline"><Link to="/decision"><ArrowLeft/>Try the free preview</Link></Button></div></main>; }
