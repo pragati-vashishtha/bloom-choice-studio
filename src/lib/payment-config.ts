@@ -6,7 +6,7 @@
  */
 export const paymentConfig = {
   provider: 'razorpay' as const,
-  paymentLinkUrl: import.meta.env.VITE_RAZORPAY_PAYMENT_LINK_URL as string | undefined,
+  paymentLinkUrl: import.meta.env['VITE_RAZORPAY_PAYMENT_LINK_URL'] as string | undefined,
 };
 export function validateRazorpayLink(value: string | undefined): string | null {
   if (!value) return null;
