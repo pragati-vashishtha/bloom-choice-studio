@@ -12,4 +12,6 @@
 - Keep decision calculations in a pure browser-safe module with rule tests; all recommendations must be traceable to user ratings.
 - Keep decision entries in a shared React context without persistence or external calls; refreshing must clear personal inputs.
 - Use lightweight CSS-only motion and semantic global styles; avoid adding motion dependencies.
-- Paid report checkout is an unconfigured integration point and must never grant access without verified payment.
+- Paid checkout uses a configurable, allowlisted Razorpay-hosted Payment Link; never grant access from a browser redirect because payment verification and fulfillment require a secure service.
+
+- Reuse verified public brand assets through Lovable Assets and keep the favicon derived from the same logo; the main website remains untouched.
