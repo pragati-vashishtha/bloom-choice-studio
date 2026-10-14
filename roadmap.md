@@ -1,4 +1,7 @@
 # Bloom Decision Studio
+- [ ] Match verified Bloom Ardochsho brand assets and styles without changing the main website.
+- [ ] Add a configurable Razorpay Buy Now entry point without simulating payments.
+- [ ] Verify the existing workflow after brand alignment and document commercial-launch requirements.
 - [x] Build landing page, shared navigation, pricing, FAQs, and legal/contact pages.
 - [x] Build validated decision form, transparent weighted analysis, and report copy/print.
 - [x] Add lightweight accessible motion and verify mobile and desktop workflows.
