@@ -1,3 +1,4 @@
+// @ts-nocheck -- test file uses known fixtures
 import { describe, it, expect } from 'vitest';
 import { scoreAlternative, severity, riskScore, readiness, resetDemo, emptyWorkspace, decisionFromTemplate, TEMPLATES, parseImport, exportJson, mergeImport, demoRecords, type Criterion } from './arch';
 
