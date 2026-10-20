@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArchitectureRouteImport } from './routes/architecture'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DecisionRouteImport } from './routes/decision'
@@ -19,10 +20,23 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResultsRouteImport } from './routes/results'
 import { Route as SampleReportRouteImport } from './routes/sample-report'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ArchitectureIndexRouteImport } from './routes/architecture.index'
+import { Route as ArchitectureProjectsRouteImport } from './routes/architecture.projects'
+import { Route as ArchitectureReadinessRouteImport } from './routes/architecture.readiness'
+import { Route as ArchitectureReportsRouteImport } from './routes/architecture.reports'
+import { Route as ArchitectureRisksRouteImport } from './routes/architecture.risks'
+import { Route as ArchitectureTemplatesRouteImport } from './routes/architecture.templates'
+import { Route as ArchitectureDecisionsIndexRouteImport } from './routes/architecture.decisions.index'
+import { Route as ArchitectureDecisionsIdRouteImport } from './routes/architecture.decisions.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArchitectureRoute = ArchitectureRouteImport.update({
+  id: '/architecture',
+  path: '/architecture',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutRoute = CheckoutRouteImport.update({
@@ -70,9 +84,51 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArchitectureIndexRoute = ArchitectureIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ArchitectureRoute,
+} as any)
+const ArchitectureProjectsRoute = ArchitectureProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => ArchitectureRoute,
+} as any)
+const ArchitectureReadinessRoute = ArchitectureReadinessRouteImport.update({
+  id: '/readiness',
+  path: '/readiness',
+  getParentRoute: () => ArchitectureRoute,
+} as any)
+const ArchitectureReportsRoute = ArchitectureReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => ArchitectureRoute,
+} as any)
+const ArchitectureRisksRoute = ArchitectureRisksRouteImport.update({
+  id: '/risks',
+  path: '/risks',
+  getParentRoute: () => ArchitectureRoute,
+} as any)
+const ArchitectureTemplatesRoute = ArchitectureTemplatesRouteImport.update({
+  id: '/templates',
+  path: '/templates',
+  getParentRoute: () => ArchitectureRoute,
+} as any)
+const ArchitectureDecisionsIndexRoute =
+  ArchitectureDecisionsIndexRouteImport.update({
+    id: '/decisions/',
+    path: '/decisions/',
+    getParentRoute: () => ArchitectureRoute,
+  } as any)
+const ArchitectureDecisionsIdRoute = ArchitectureDecisionsIdRouteImport.update({
+  id: '/decisions/$id',
+  path: '/decisions/$id',
+  getParentRoute: () => ArchitectureRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/architecture': typeof ArchitectureRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/decision': typeof DecisionRoute
@@ -82,6 +138,14 @@ export interface FileRoutesByFullPath {
   '/results': typeof ResultsRoute
   '/sample-report': typeof SampleReportRoute
   '/terms': typeof TermsRoute
+  '/architecture/projects': typeof ArchitectureProjectsRoute
+  '/architecture/readiness': typeof ArchitectureReadinessRoute
+  '/architecture/reports': typeof ArchitectureReportsRoute
+  '/architecture/risks': typeof ArchitectureRisksRoute
+  '/architecture/templates': typeof ArchitectureTemplatesRoute
+  '/architecture/': typeof ArchitectureIndexRoute
+  '/architecture/decisions/$id': typeof ArchitectureDecisionsIdRoute
+  '/architecture/decisions/': typeof ArchitectureDecisionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -94,10 +158,19 @@ export interface FileRoutesByTo {
   '/results': typeof ResultsRoute
   '/sample-report': typeof SampleReportRoute
   '/terms': typeof TermsRoute
+  '/architecture/projects': typeof ArchitectureProjectsRoute
+  '/architecture/readiness': typeof ArchitectureReadinessRoute
+  '/architecture/reports': typeof ArchitectureReportsRoute
+  '/architecture/risks': typeof ArchitectureRisksRoute
+  '/architecture/templates': typeof ArchitectureTemplatesRoute
+  '/architecture': typeof ArchitectureIndexRoute
+  '/architecture/decisions/$id': typeof ArchitectureDecisionsIdRoute
+  '/architecture/decisions': typeof ArchitectureDecisionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/architecture': typeof ArchitectureRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/decision': typeof DecisionRoute
@@ -107,11 +180,20 @@ export interface FileRoutesById {
   '/results': typeof ResultsRoute
   '/sample-report': typeof SampleReportRoute
   '/terms': typeof TermsRoute
+  '/architecture/projects': typeof ArchitectureProjectsRoute
+  '/architecture/readiness': typeof ArchitectureReadinessRoute
+  '/architecture/reports': typeof ArchitectureReportsRoute
+  '/architecture/risks': typeof ArchitectureRisksRoute
+  '/architecture/templates': typeof ArchitectureTemplatesRoute
+  '/architecture/': typeof ArchitectureIndexRoute
+  '/architecture/decisions/$id': typeof ArchitectureDecisionsIdRoute
+  '/architecture/decisions/': typeof ArchitectureDecisionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/architecture'
     | '/checkout'
     | '/contact'
     | '/decision'
@@ -121,6 +203,14 @@ export interface FileRouteTypes {
     | '/results'
     | '/sample-report'
     | '/terms'
+    | '/architecture/projects'
+    | '/architecture/readiness'
+    | '/architecture/reports'
+    | '/architecture/risks'
+    | '/architecture/templates'
+    | '/architecture/'
+    | '/architecture/decisions/$id'
+    | '/architecture/decisions/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,9 +223,18 @@ export interface FileRouteTypes {
     | '/results'
     | '/sample-report'
     | '/terms'
+    | '/architecture/projects'
+    | '/architecture/readiness'
+    | '/architecture/reports'
+    | '/architecture/risks'
+    | '/architecture/templates'
+    | '/architecture'
+    | '/architecture/decisions/$id'
+    | '/architecture/decisions'
   id:
     | '__root__'
     | '/'
+    | '/architecture'
     | '/checkout'
     | '/contact'
     | '/decision'
@@ -145,10 +244,19 @@ export interface FileRouteTypes {
     | '/results'
     | '/sample-report'
     | '/terms'
+    | '/architecture/projects'
+    | '/architecture/readiness'
+    | '/architecture/reports'
+    | '/architecture/risks'
+    | '/architecture/templates'
+    | '/architecture/'
+    | '/architecture/decisions/$id'
+    | '/architecture/decisions/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArchitectureRoute: typeof ArchitectureRouteWithChildren
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   DecisionRoute: typeof DecisionRoute
@@ -167,6 +275,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/architecture': {
+      id: '/architecture'
+      path: '/architecture'
+      fullPath: '/architecture'
+      preLoaderRoute: typeof ArchitectureRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkout': {
@@ -232,11 +347,94 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/architecture/': {
+      id: '/architecture/'
+      path: '/'
+      fullPath: '/architecture/'
+      preLoaderRoute: typeof ArchitectureIndexRouteImport
+      parentRoute: typeof ArchitectureRoute
+    }
+    '/architecture/projects': {
+      id: '/architecture/projects'
+      path: '/projects'
+      fullPath: '/architecture/projects'
+      preLoaderRoute: typeof ArchitectureProjectsRouteImport
+      parentRoute: typeof ArchitectureRoute
+    }
+    '/architecture/readiness': {
+      id: '/architecture/readiness'
+      path: '/readiness'
+      fullPath: '/architecture/readiness'
+      preLoaderRoute: typeof ArchitectureReadinessRouteImport
+      parentRoute: typeof ArchitectureRoute
+    }
+    '/architecture/reports': {
+      id: '/architecture/reports'
+      path: '/reports'
+      fullPath: '/architecture/reports'
+      preLoaderRoute: typeof ArchitectureReportsRouteImport
+      parentRoute: typeof ArchitectureRoute
+    }
+    '/architecture/risks': {
+      id: '/architecture/risks'
+      path: '/risks'
+      fullPath: '/architecture/risks'
+      preLoaderRoute: typeof ArchitectureRisksRouteImport
+      parentRoute: typeof ArchitectureRoute
+    }
+    '/architecture/templates': {
+      id: '/architecture/templates'
+      path: '/templates'
+      fullPath: '/architecture/templates'
+      preLoaderRoute: typeof ArchitectureTemplatesRouteImport
+      parentRoute: typeof ArchitectureRoute
+    }
+    '/architecture/decisions/': {
+      id: '/architecture/decisions/'
+      path: '/decisions'
+      fullPath: '/architecture/decisions/'
+      preLoaderRoute: typeof ArchitectureDecisionsIndexRouteImport
+      parentRoute: typeof ArchitectureRoute
+    }
+    '/architecture/decisions/$id': {
+      id: '/architecture/decisions/$id'
+      path: '/decisions/$id'
+      fullPath: '/architecture/decisions/$id'
+      preLoaderRoute: typeof ArchitectureDecisionsIdRouteImport
+      parentRoute: typeof ArchitectureRoute
+    }
   }
 }
 
+interface ArchitectureRouteChildren {
+  ArchitectureProjectsRoute: typeof ArchitectureProjectsRoute
+  ArchitectureReadinessRoute: typeof ArchitectureReadinessRoute
+  ArchitectureReportsRoute: typeof ArchitectureReportsRoute
+  ArchitectureRisksRoute: typeof ArchitectureRisksRoute
+  ArchitectureTemplatesRoute: typeof ArchitectureTemplatesRoute
+  ArchitectureIndexRoute: typeof ArchitectureIndexRoute
+  ArchitectureDecisionsIdRoute: typeof ArchitectureDecisionsIdRoute
+  ArchitectureDecisionsIndexRoute: typeof ArchitectureDecisionsIndexRoute
+}
+
+const ArchitectureRouteChildren: ArchitectureRouteChildren = {
+  ArchitectureProjectsRoute: ArchitectureProjectsRoute,
+  ArchitectureReadinessRoute: ArchitectureReadinessRoute,
+  ArchitectureReportsRoute: ArchitectureReportsRoute,
+  ArchitectureRisksRoute: ArchitectureRisksRoute,
+  ArchitectureTemplatesRoute: ArchitectureTemplatesRoute,
+  ArchitectureIndexRoute: ArchitectureIndexRoute,
+  ArchitectureDecisionsIdRoute: ArchitectureDecisionsIdRoute,
+  ArchitectureDecisionsIndexRoute: ArchitectureDecisionsIndexRoute,
+}
+
+const ArchitectureRouteWithChildren = ArchitectureRoute._addFileChildren(
+  ArchitectureRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArchitectureRoute: ArchitectureRouteWithChildren,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   DecisionRoute: DecisionRoute,

@@ -10,7 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Keep decision calculations in a pure browser-safe module with rule tests; all recommendations must be traceable to user ratings.
-- Keep decision entries in a shared React context without persistence or external calls; refreshing must clear personal inputs.
+- Choice studio entries live in a shared React context without persistence (refresh clears them); the Architecture Decision Studio (/architecture) persists only to browser localStorage via src/components/arch/store.ts, with pure logic in src/lib/arch.ts.
 - Use lightweight CSS-only motion and semantic global styles; avoid adding motion dependencies.
 - Paid checkout uses a configurable, allowlisted Razorpay-hosted Payment Link; never grant access from a browser redirect because payment verification and fulfillment require a secure service.
 
