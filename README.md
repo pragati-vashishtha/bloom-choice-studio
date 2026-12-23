@@ -1,24 +1,106 @@
-# Bloom Choice Studio
+# Bloom Decision Studio
 
-Use lightweight, eye-catching micro-animations and tiny, optimized GIFs only where they enhance the user experience. Keep animations playful, smooth, and engaging while ensuring fast loading, mobile responsiveness, accessibility, and minimal bandwidth usage. Prefer CSS animations or lightweight Lottie animations over GIFs when more efficient. Avoid heavy animation libraries, large media files, and unnecessary dependencies. Keep the implementation simple, performant, and credit-efficient for Lovable.
+A structured decision-support application designed to help individuals, founders, entrepreneurs, and professionals evaluate options and make thoughtful decisions with greater clarity.
 
-This project was built with [Lovable](https://lovable.dev).
+Bloom Decision Studio turns complex decisions into a structured comparison of goals, priorities, costs, risks, and trade-offs.
 
-## Build with Lovable
+## Key Features
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/5579e998-4664-4813-934c-a09e626ed1cc).
+- **Decision Definition:** Describe the decision, desired outcome, budget, deadline, and constraints.
+- **Option Comparison:** Compare multiple alternatives using structured criteria.
+- **Weighted Evaluation:** Assign relative importance to decision criteria and evaluate options using transparent scoring.
+- **Cost & Risk Assessment:** Consider estimated costs, risks, benefits, and trade-offs.
+- **Decision Reports:** Review recommendations, reasoning, and practical next steps.
+- **Report Preview:** Copy and print decision reports.
+- **Responsive Experience:** Designed for desktop and mobile use.
+- **Sample Decision:** Explore the workflow using sample decision data.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## How It Works
 
-## Development
+1. Define the decision and desired outcome.
+2. Add options and evaluation criteria.
+3. Assign weights to important criteria.
+4. Score each option.
+5. Compare results and review the decision report.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Technology Stack
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+- React
+- TypeScript
+- Vite
+- TanStack Start
+- TanStack Router
+- TanStack Query
+- Tailwind CSS
+- Radix UI
+- React Hook Form
+- Zod
+
+## Project Structure
+
+```text
+bloom-choice-studio/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── hooks/
+│   ├── lib/
+│   └── routes/
+├── package.json
+├── vite.config.ts
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
+
+```bash
 npm run dev
 ```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+### Testing
+
+```bash
+npm test
+```
+
+### Code Quality
+
+```bash
+npm run lint
+```
+
+## Product Principles
+
+- Transparent and explainable decision scoring.
+- Clear presentation of trade-offs.
+- Budget-aware evaluation.
+- Accessible and responsive interactions.
+- User-led priorities rather than unexplained recommendations.
+
+## Payment Status
+
+The checkout and Razorpay configuration are not yet complete. Payment functionality should not be considered production-ready.
+
+## Project Focus
+
+Demonstrates product thinking, decision-support workflows, frontend engineering, form design, structured evaluation, and responsive application development.
