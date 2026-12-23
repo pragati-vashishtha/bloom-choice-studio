@@ -39,7 +39,7 @@ Bloom Decision Studio turns complex decisions into a structured comparison of go
 ## Project Structure
 
 ```text
-bloom-choice-studio/
+bloom-decision-studio/
 ├── public/
 ├── src/
 │   ├── assets/
